@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<!-- curso: 1D | trimestre: 2 | destreza: use-of-english | tema: have got | tipo: interactiva (juego tipo Bamboozle, 16 casillas) | nivel: A1-A2 | fecha: 2026-11-29 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Have got: Number Game</title>
+<style>
+  :root{--c1:#e67e22;--c2:#e74c3c;--ink:#1f2540;--bg:#f3f0ff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:ui-rounded,"Nunito","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+  header{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;padding:.8rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  header h1{margin:0;font-size:clamp(1.2rem,3vw,2rem)}
+  header button{background:#ffffff33;color:#fff;border:2px solid #fff;border-radius:12px;padding:.4rem .9rem;font-size:1rem;cursor:pointer;font-weight:700}
+  header button:hover{background:#ffffff55}
+  main{max-width:1000px;margin:0 auto;padding:1rem}
+  .hidden{display:none!important}
+  /* setup */
+  #setup{background:#fff;border-radius:22px;padding:1.5rem;box-shadow:0 6px 18px rgba(31,37,64,.1);text-align:center;margin-top:1rem}
+  #setup h2{margin-top:0;color:var(--c1)}
+  .nbtn{font-size:1.6rem;font-weight:800;width:64px;height:64px;border-radius:16px;border:3px solid var(--c1);background:#fff;color:var(--c1);cursor:pointer;margin:.3rem}
+  .nbtn.sel{background:var(--c1);color:#fff}
+  #names{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:1rem 0}
+  #names input{font-size:1.1rem;padding:.5rem .7rem;border-radius:10px;border:2px solid #ccc;width:200px;text-align:center}
+  .go{font-size:1.4rem;font-weight:800;padding:.7rem 2rem;border:none;border-radius:16px;background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;cursor:pointer}
+  .rules{text-align:left;max-width:560px;margin:1rem auto 0;font-size:1rem;color:#444}
+  /* scoreboard */
+  #board{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:1rem}
+  .team{flex:1;min-width:150px;background:#fff;border-radius:16px;padding:.5rem .8rem;text-align:center;border:4px solid transparent;box-shadow:0 3px 10px rgba(31,37,64,.1)}
+  .team.turn{border-color:var(--c2);transform:scale(1.04);box-shadow:0 6px 18px rgba(31,37,64,.25)}
+  .team .tn{font-weight:800;font-size:1.1rem}
+  .team .ts{font-size:2.2rem;font-weight:900;color:var(--c1);line-height:1.1}
+  .team .adj button{border:none;background:#eee;border-radius:8px;width:30px;height:26px;cursor:pointer;font-weight:800}
+  #turnmsg{text-align:center;font-size:1.2rem;font-weight:700;margin-bottom:.8rem}
+  /* grid */
+  #grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+  .tile{aspect-ratio:1.4/1;font-size:clamp(2rem,7vw,3.6rem);font-weight:900;border:none;border-radius:20px;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 5px 0 rgba(0,0,0,.25);transition:transform .1s}
+  .tile:hover{transform:translateY(-3px) scale(1.03)}
+  .tile:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+  .tile.used{background:#d9d9e6;color:#8a90aa;box-shadow:none;cursor:default;font-size:clamp(1.4rem,5vw,2.4rem)}
+  .tile.used:hover{transform:none}
+  /* modal */
+  #modal{position:fixed;inset:0;background:rgba(20,20,50,.75);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:10}
+  .card{background:#fff;border-radius:26px;padding:1.5rem 1.8rem;max-width:860px;width:100%;max-height:96vh;overflow:auto;text-align:center}
+  .qn{display:inline-block;background:var(--c1);color:#fff;border-radius:999px;padding:.2rem 1rem;font-weight:800}
+  .special{margin:.6rem auto;padding:.5rem 1rem;border-radius:14px;font-weight:800;font-size:1.2rem;display:inline-block}
+  .sp-double{background:#fff3c4;color:#7a5a00}.sp-bomb{background:#ffd9d9;color:#a00}.sp-gift{background:#d9f5dd;color:#0a6b1e}
+  #qtext{font-size:clamp(1.5rem,4.5vw,2.6rem);font-weight:800;margin:.8rem 0 1.2rem;line-height:1.25}
+  #opts{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+  .opt{font-size:clamp(1.1rem,3.2vw,1.9rem);font-weight:700;padding:.9rem .6rem;border-radius:16px;border:3px solid #cfc8ee;background:#f7f4ff;cursor:pointer;color:var(--ink)}
+  .opt:hover:not(:disabled){background:#ebe4ff;border-color:var(--c1)}
+  .opt.right{background:#2ecc71;border-color:#1e9e55;color:#fff}
+  .opt.wrong{background:#ff5c5c;border-color:#c33;color:#fff}
+  .opt:disabled{cursor:default}
+  #result{font-size:1.5rem;font-weight:800;margin-top:1rem;min-height:2rem}
+  #expl{font-size:1.1rem;color:#555;margin-top:.3rem}
+  #cont{margin-top:1rem}
+  #winner h2{font-size:2.4rem;margin:.3rem 0;color:var(--c1)}
+  @media(max-width:560px){#opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎒 Have got: Number Game</h1>
+  <button onclick="restart()">🔄 New game</button>
+</header>
+<main>
+  <section id="setup">
+    <h2>How many teams?</h2>
+    <div id="nbtns"></div>
+    <div id="names"></div>
+    <button class="go" onclick="startGame()">Let's play! 🎮</button>
+    <div class="rules">
+      <p><b>How to play:</b></p>
+      <ul>
+        <li>Teams take turns. Choose a number.</li>
+        <li>Read the question and choose the correct answer.</li>
+        <li>Correct = <b>+10 points</b>. Wrong = 0 points.</li>
+        <li>Be careful! Some numbers hide a surprise: ⭐ double points, 🎁 free gift, 💣 bomb.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div id="board"></div>
+    <div id="turnmsg"></div>
+    <div id="grid"></div>
+  </section>
+</main>
+
+<div id="modal" class="hidden">
+  <div class="card" id="card">
+    <span class="qn" id="qn"></span><br>
+    <div id="sp"></div>
+    <div id="qtext"></div>
+    <div id="opts"></div>
+    <div id="result"></div>
+    <div id="expl"></div>
+    <button class="go" id="cont" onclick="closeQ()">Continue ➜</button>
+  </div>
+</div>
+
+<div id="modalw" class="hidden" style="position:fixed;inset:0;background:rgba(20,20,50,.8);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:20">
+  <div class="card" id="winner"></div>
+</div>
+
+<script>
+const QUESTIONS = [
+{"q":"I ___ a brother.","o":["have got","has got","am got","haves got"],"a":0},
+{"q":"She ___ two cats.","o":["have got","has got","is got","gets"],"a":1},
+{"q":"Which sentence is correct?","o":["He have got a bike.","He has got a bike.","He got has a bike.","He has a got bike."],"a":1},
+{"q":"My dad ___ a car. (negative)","o":["haven't got","hasn't got","don't got","isn't got"],"a":1},
+{"q":"They ___ a big house. (negative)","o":["hasn't got","aren't got","haven't got","doesn't got"],"a":2},
+{"q":"___ you got a pen?","o":["Have","Has","Do","Are"],"a":0},
+{"q":"___ she got a sister?","o":["Have","Has","Does","Is"],"a":1},
+{"q":"Have you got a dog? Yes, ___.","o":["I has","I have","I am","I do"],"a":1},
+{"q":"Has he got a phone? No, ___.","o":["he haven't","he hasn't","he doesn't","he isn't"],"a":1},
+{"q":"What is the short form of \"have not got\"?","o":["haven't got","hasn't got","havn't got","have'nt got"],"a":0},
+{"q":"The dog ___ big ears.","o":["have got","has got","is got","are got"],"a":1},
+{"q":"Which sentence is correct?","o":["I has got blue eyes.","I'm got blue eyes.","I've got blue eyes.","I got have blue eyes."],"a":2},
+{"q":"My sister ___ long brown hair.","o":["has got","have got","is got","gots"],"a":0},
+{"q":"___ your parents got a car?","o":["Has","Have","Do","Are"],"a":1},
+{"q":"Ana and Luis ___ any brothers or sisters.","o":["hasn't got","haven't got","doesn't got","aren't got"],"a":1},
+{"q":"Has the teacher ___ a laptop?","o":["got","have","get","gets"],"a":0}
+];
+const COLORS = ['#e74c3c','#2f80ed','#27ae60','#f39c12'];
+let nTeams = 2, teams = [], turn = 0, order = [], specials = [], used = [], cur = null, answered = false;
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function $(id){return document.getElementById(id);}
+
+function buildSetup(){
+  const nb=$('nbtns');nb.innerHTML='';
+  [2,3,4].forEach(n=>{
+    const b=document.createElement('button');b.className='nbtn'+(n===nTeams?' sel':'');b.textContent=n;
+    b.onclick=()=>{nTeams=n;buildSetup();};nb.appendChild(b);
+  });
+  const nm=$('names');const old=[...nm.querySelectorAll('input')].map(i=>i.value);nm.innerHTML='';
+  for(let i=0;i<nTeams;i++){
+    const inp=document.createElement('input');inp.placeholder='Team '+(i+1);inp.value=old[i]||'';
+    inp.style.borderColor=COLORS[i];nm.appendChild(inp);
+  }
+}
+
+function startGame(){
+  const inputs=[...$('names').querySelectorAll('input')];
+  teams=inputs.map((inp,i)=>({name:inp.value.trim()||('Team '+(i+1)),score:0,color:COLORS[i]}));
+  turn=0;
+  order=shuffle(QUESTIONS.map((_,i)=>i));          // tile -> question
+  used=new Array(16).fill(false);
+  // hidden surprises: 2 double, 1 bomb, 1 gift
+  const pos=shuffle([...Array(16).keys()]);
+  specials=new Array(16).fill('');
+  specials[pos[0]]='double';specials[pos[1]]='double';specials[pos[2]]='bomb';specials[pos[3]]='gift';
+  $('setup').classList.add('hidden');$('game').classList.remove('hidden');
+  buildGrid();renderBoard();
+}
+
+function buildGrid(){
+  const g=$('grid');g.innerHTML='';
+  for(let i=0;i<16;i++){
+    const b=document.createElement('button');b.className='tile';b.id='t'+i;b.textContent=i+1;
+    b.onclick=()=>openQ(i);g.appendChild(b);
+  }
+}
+
+function renderBoard(){
+  const bd=$('board');bd.innerHTML='';
+  teams.forEach((t,i)=>{
+    const d=document.createElement('div');d.className='team'+(i===turn?' turn':'');d.style.borderColor=i===turn?t.color:'transparent';
+    d.innerHTML='<div class="tn" style="color:'+t.color+'"></div><div class="ts">'+t.score+'</div><div class="adj"><button>−</button> <button>+</button></div>';
+    d.querySelector('.tn').textContent=t.name;
+    const [m,p]=d.querySelectorAll('.adj button');
+    m.onclick=()=>{t.score-=1;renderBoard();};p.onclick=()=>{t.score+=1;renderBoard();};
+    bd.appendChild(d);
+  });
+  $('turnmsg').innerHTML='👉 <span style="color:'+teams[turn].color+'"></span>, choose a number!';
+  $('turnmsg').querySelector('span').textContent=teams[turn].name;
+}
+
+function openQ(i){
+  if(used[i])return;
+  cur=i;answered=false;
+  const q=QUESTIONS[order[i]];
+  $('qn').textContent='Question '+(i+1);
+  const sp=$('sp');sp.innerHTML='';
+  const s=specials[i];
+  if(s==='double'){sp.innerHTML='<span class="special sp-double">⭐ DOUBLE POINTS! Correct = +20</span>';}
+  if(s==='bomb'){sp.innerHTML='<span class="special sp-bomb">💣 BOMB! You lose 5 points… but you can still answer!</span>';teams[turn].score-=5;renderBoard();}
+  if(s==='gift'){sp.innerHTML='<span class="special sp-gift">🎁 GIFT! +5 free points!</span>';teams[turn].score+=5;renderBoard();}
+  $('qtext').textContent=q.q;
+  const correctText=q.o[q.a];
+  const opts=shuffle(q.o.map(t=>({t,ok:t===correctText})));
+  const box=$('opts');box.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=o.t;
+    b.onclick=()=>choose(b,o.ok,q,s);box.appendChild(b);
+  });
+  $('result').textContent='';$('expl').textContent='';$('cont').classList.add('hidden');
+  $('modal').classList.remove('hidden');
+}
+
+function choose(btn,ok,q,s){
+  if(answered)return;answered=true;
+  const all=[...$('opts').children];
+  all.forEach(b=>{b.disabled=true;if(b.textContent===q.o[q.a])b.classList.add('right');});
+  const t=teams[turn];
+  if(ok){
+    const pts=s==='double'?20:10;t.score+=pts;
+    $('result').innerHTML='✅ Correct! <span style="color:#1e9e55">+'+pts+'</span>';
+  }else{
+    btn.classList.add('wrong');
+    $('result').innerHTML='❌ Oh no! The answer is: <b>'+q.o[q.a]+'</b>';
+  }
+  if(q.e)$('expl').textContent=q.e;
+  used[cur]=true;
+  const tile=$('t'+cur);tile.classList.add('used');tile.textContent=ok?'✔':'✘';
+  renderBoard();
+  $('cont').classList.remove('hidden');
+}
+
+function closeQ(){
+  $('modal').classList.add('hidden');
+  if(used.every(Boolean)){showWinner();return;}
+  turn=(turn+1)%teams.length;renderBoard();
+}
+
+function showWinner(){
+  const max=Math.max(...teams.map(t=>t.score));
+  const win=teams.filter(t=>t.score===max);
+  const w=$('winner');
+  const rank=[...teams].sort((a,b)=>b.score-a.score).map(t=>'<div style="font-size:1.5rem;margin:.2rem" ><b style="color:'+t.color+'">'+t.name.replace(/</g,'&lt;')+'</b>: '+t.score+' points</div>').join('');
+  const title=win.length>1?'🤝 It\'s a tie!':'🏆 '+win[0].name.replace(/</g,'&lt;')+' wins!';
+  w.innerHTML='<h2>'+title+'</h2><div style="font-size:3rem">🎉🎉🎉</div>'+rank+'<br><button class="go" onclick="restart()">Play again 🔄</button>';
+  $('modalw').classList.remove('hidden');
+}
+
+function restart(){
+  $('modal').classList.add('hidden');$('modalw').classList.add('hidden');
+  $('game').classList.add('hidden');$('setup').classList.remove('hidden');
+  buildSetup();
+}
+
+$('modalw').classList.add('hidden');
+buildSetup();
+</script>
+</body>
+</html>
