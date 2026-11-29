@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<!-- curso: 1D | trimestre: 2 | destreza: use-of-english | tema: present simple, time prepositions, possessives, adverbs of frequency, telling the time | tipo: interactiva | nivel: A2+ | fecha: 2026-11-29 | banco: [] -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use of English Review – 1º ESO</title>
+<style>
+  :root{--ok:#d8f7df;--okb:#22a559;--ko:#ffe0e0;--kob:#e0453f;--ink:#1f2540;--bg:#f3f0ff}
+  *{box-sizing:border-box}
+  body{font-family:ui-rounded,"Nunito","Segoe UI",system-ui,sans-serif;max-width:860px;margin:0 auto;padding:1rem 1rem 6rem;line-height:1.55;color:var(--ink);
+    background:radial-gradient(circle at 10% 0,#ffe9f3 0,transparent 35%),radial-gradient(circle at 95% 10%,#e0f4ff 0,transparent 35%),var(--bg)}
+  header{background:linear-gradient(120deg,#7c4dff,#2f80ed 60%,#00c2c7);color:#fff;border-radius:22px;padding:1.4rem 1.5rem;margin-bottom:1.2rem;box-shadow:0 8px 22px rgba(80,60,200,.28);position:relative;overflow:hidden}
+  header:after{content:"✏️ 📚 ⏰ 🎒";position:absolute;right:1rem;top:.6rem;font-size:1.6rem;letter-spacing:.3rem;opacity:.85}
+  header h1{margin:0 0 .3rem;font-size:1.9rem;letter-spacing:-.5px}
+  header p{margin:.2rem 0;opacity:.95}
+  .who{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.8rem}
+  .who label{font-size:.95rem;font-weight:600}
+  .who input{padding:.4rem .7rem;border:0;border-radius:10px;font-size:1rem}
+  section{--c:#7c4dff;background:#fff;border-radius:20px;padding:1.1rem 1.3rem 1.2rem;margin:1.2rem 0;border-top:8px solid var(--c);box-shadow:0 6px 18px rgba(31,37,64,.08)}
+  section[data-sec=time]{--c:#8b5cf6;--t:#f1ebff}
+  section[data-sec=ps]{--c:#ef5b5b;--t:#ffecec}
+  section[data-sec=prep]{--c:#10b5b0;--t:#e1f8f7}
+  section[data-sec=poss]{--c:#f59e0b;--t:#fff3da}
+  section[data-sec=adv]{--c:#2f80ed;--t:#e4eeff}
+  section h2{margin:0 0 .5rem;font-size:1.35rem;color:var(--c);display:flex;align-items:center;gap:.5rem}
+  .sec-score{margin-left:auto;background:var(--c);color:#fff;border-radius:999px;padding:.05rem .8rem;font-size:.95rem}
+  .sec-score:empty{display:none}
+  .tip{background:var(--t);border-radius:14px;padding:.7rem .95rem;margin:.4rem 0 1rem;font-size:.95rem}
+  .tip b{color:var(--c)}
+  p b:first-child{color:var(--c)}
+  .q{margin:.5rem 0;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;padding:.35rem .5rem;border-radius:12px}
+  .q:hover{background:#faf9ff}
+  .n{font-weight:800;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--t);color:var(--c);font-size:.85rem}
+  input[type=text],select{padding:.4rem .65rem;border:2px solid #cfd4ea;border-radius:12px;font-size:1rem;background:#fff;font-family:inherit;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  input[type=text]{width:12rem}
+  input.wide{width:15rem}
+  input:focus,select:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 20%,transparent)}
+  .ok{background:var(--ok)!important;border-color:var(--okb)!important}
+  .ko{background:var(--ko)!important;border-color:var(--kob)!important}
+  .fb{flex-basis:100%;margin:.1rem 0 .3rem 2.2rem;padding:.4rem .75rem;background:#fff4e5;border-left:5px solid #f59e0b;border-radius:10px;color:#6a3d00;font-size:.92rem;animation:pop .25s ease}
+  @keyframes pop{from{transform:translateY(-4px);opacity:0}to{transform:none;opacity:1}}
+  .clock{font-family:ui-monospace,Consolas,monospace;font-size:1.3rem;font-weight:700;background:#14182e;color:#7dffb2;padding:.15rem .75rem;border-radius:10px;letter-spacing:.08em;box-shadow:inset 0 0 8px rgba(125,255,178,.3)}
+  table{border-collapse:separate;border-spacing:3px;font-size:.92rem;margin:.4rem 0}
+  td,th{padding:.25rem .6rem;text-align:center;border-radius:8px;background:#fff}
+  th{background:var(--c);color:#fff}
+  .bar{position:fixed;left:50%;transform:translateX(-50%);bottom:.7rem;width:min(840px,calc(100% - 1.4rem));background:#fff;border-radius:18px;padding:.7rem 1rem;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;box-shadow:0 8px 28px rgba(31,37,64,.22);z-index:5}
+  button{padding:.6rem 1.2rem;font-size:1rem;border:0;border-radius:12px;cursor:pointer;background:linear-gradient(120deg,#7c4dff,#2f80ed);color:#fff;font-weight:700;font-family:inherit;transition:transform .1s}
+  button:hover{transform:translateY(-1px)}
+  button.sec{background:#eceffa;color:var(--ink)}
+  #total{font-weight:800;font-size:1.1rem}
+  #prog{flex:1;min-width:120px;height:12px;background:#eceffa;border-radius:999px;overflow:hidden}
+  #prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22a559,#7dffb2);transition:width .6s}
+  #msg{flex-basis:100%;margin:0;font-weight:700}
+  #msg:empty{display:none}
+  .confetti{position:fixed;top:-2rem;font-size:1.5rem;z-index:20;pointer-events:none;animation:fall 2.6s linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.8}}
+  @media print{.bar{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Use of English Review 🚀</h1>
+  <p>Present simple · Time prepositions · Possessives · Adverbs of frequency · Telling the time</p>
+  <div class="who">
+    <label>Name: <input type="text" id="name"></label>
+    <label>Class: <input type="text" id="cls" style="width:6rem"></label>
+  </div>
+</header>
+
+<!-- 1. TELLING THE TIME -->
+<section data-sec="time">
+  <h2>⏰ 1. Telling the time <span class="sec-score"></span></h2>
+  <div class="tip">💡 <b>Remember:</b> 7:00 = seven o'clock · 7:15 = <b>quarter past</b> seven · 7:30 = <b>half past</b> seven · 7:45 = <b>quarter to</b> eight · 7:10 = ten <b>past</b> seven · 7:50 = ten <b>to</b> eight</div>
+
+  <p><b>A.</b> Write the time in words.</p>
+  <div class="q"><span class="n">1.</span><span class="clock">07:15</span> <input type="text" class="wide" data-answer="quarter past seven|a quarter past seven|seven fifteen"></div>
+  <div class="q"><span class="n">2.</span><span class="clock">08:30</span> <input type="text" class="wide" data-answer="half past eight|eight thirty"></div>
+  <div class="q"><span class="n">3.</span><span class="clock">09:45</span> <input type="text" class="wide" data-answer="quarter to ten|a quarter to ten|nine forty five"></div>
+  <div class="q"><span class="n">4.</span><span class="clock">06:10</span> <input type="text" class="wide" data-answer="ten past six|six ten"></div>
+  <div class="q"><span class="n">5.</span><span class="clock">04:50</span> <input type="text" class="wide" data-answer="ten to five|four fifty"></div>
+  <div class="q"><span class="n">6.</span><span class="clock">12:00</span> <input type="text" class="wide" data-answer="twelve oclock|twelve o clock"></div>
+
+  <p><b>B.</b> Choose the correct time.</p>
+  <div class="q"><span class="n">7.</span>"It's half past two." →
+    <select data-answer="2:30" data-opts="2:30,1:30,2:15,3:30"></select></div>
+  <div class="q"><span class="n">8.</span>"It's quarter to six." →
+    <select data-answer="5:45" data-opts="6:15,5:45,6:45,5:15"></select></div>
+  <div class="q"><span class="n">9.</span>"It's twenty past eleven." →
+    <select data-answer="11:20" data-opts="11:20,10:40,11:40,12:20"></select></div>
+  <div class="q"><span class="n">10.</span>"It's five to nine." →
+    <select data-answer="8:55" data-opts="9:05,8:55,9:55,8:05"></select></div>
+</section>
+
+<!-- 2. PRESENT SIMPLE -->
+<section data-sec="ps">
+  <h2>🏃 2. Present simple <span class="sec-score"></span></h2>
+  <div class="tip">💡 <b>Remember:</b> I/you/we/they + verb · he/she/it + verb<b>+s</b> (watch<b>es</b>, go<b>es</b>, stud<b>ies</b>) · Negative: <b>don't / doesn't</b> + verb · Questions: <b>Do / Does</b> + subject + verb</div>
+
+  <p><b>A.</b> Write the verb in the correct form.</p>
+  <div class="q"><span class="n">1.</span>My mum <input type="text" data-answer="works"> (work) in a hospital.</div>
+  <div class="q"><span class="n">2.</span>He <input type="text" data-answer="watches"> (watch) TV every evening.</div>
+  <div class="q"><span class="n">3.</span>Sara <input type="text" data-answer="goes"> (go) to bed at ten.</div>
+  <div class="q"><span class="n">4.</span>The bus <input type="text" data-answer="leaves"> (leave) at 8:15.</div>
+  <div class="q"><span class="n">5.</span>We <input type="text" data-answer="dont play|do not play"> (not / play) football on Mondays.</div>
+  <div class="q"><span class="n">6.</span>My cat <input type="text" data-answer="doesnt eat|does not eat"> (not / eat) fish.</div>
+  <div class="q"><span class="n">7.</span>My brother <input type="text" data-answer="studies"> (study) English at school.</div>
+
+  <p><b>B.</b> Choose <i>do</i> or <i>does</i>.</p>
+  <div class="q"><span class="n">8.</span><select data-answer="does" data-opts="do,does"></select> she live near the school?</div>
+  <div class="q"><span class="n">9.</span><select data-answer="do" data-opts="do,does"></select> you do your homework after school?</div>
+  <div class="q"><span class="n">10.</span><select data-answer="does" data-opts="do,does"></select> your dad work on Saturdays?</div>
+
+  <p><b>C.</b> Choose the correct word.</p>
+  <div class="q"><span class="n">11.</span>They <select data-answer="don't" data-opts="don't,doesn't"></select> like horror films.</div>
+  <div class="q"><span class="n">12.</span>Our teacher <select data-answer="doesn't" data-opts="don't,doesn't"></select> give us homework on Fridays.</div>
+</section>
+
+<!-- 3. TIME PREPOSITIONS -->
+<section data-sec="prep">
+  <h2>📅 3. Time prepositions <span class="sec-score"></span></h2>
+  <div class="tip"><b>at</b> + clock time, <i>night</i> (at 7:30, at night) · <b>on</b> + days and dates (on Monday, on 25th May) · <b>in</b> + months, seasons, parts of the day (in July, in winter, in the morning)</div>
+  <p>Choose <i>at</i>, <i>on</i> or <i>in</i>.</p>
+  <div class="q"><span class="n">1.</span>I get up <select data-answer="at" data-opts="at,on,in"></select> 7 o'clock.</div>
+  <div class="q"><span class="n">2.</span>We have English <select data-answer="on" data-opts="at,on,in"></select> Tuesday.</div>
+  <div class="q"><span class="n">3.</span>My birthday is <select data-answer="in" data-opts="at,on,in"></select> March.</div>
+  <div class="q"><span class="n">4.</span>I play video games <select data-answer="in" data-opts="at,on,in"></select> the evening.</div>
+  <div class="q"><span class="n">5.</span>I don't have school <select data-answer="on" data-opts="at,on,in"></select> Saturdays.</div>
+  <div class="q"><span class="n">6.</span>I read a book <select data-answer="at" data-opts="at,on,in"></select> night.</div>
+  <div class="q"><span class="n">7.</span>It's very hot <select data-answer="in" data-opts="at,on,in"></select> summer.</div>
+  <div class="q"><span class="n">8.</span>The film starts <select data-answer="at" data-opts="at,on,in"></select> 9:30.</div>
+  <div class="q"><span class="n">9.</span>Christmas Day is <select data-answer="on" data-opts="at,on,in"></select> 25th December.</div>
+  <div class="q"><span class="n">10.</span>I have breakfast <select data-answer="in" data-opts="at,on,in"></select> the morning.</div>
+</section>
+
+<!-- 4. POSSESSIVES -->
+<section data-sec="poss">
+  <h2>🎒 4. Possessive adjectives and pronouns <span class="sec-score"></span></h2>
+  <div class="tip">
+    <table>
+      <tr><th>Subject</th><th>I</th><th>you</th><th>he</th><th>she</th><th>it</th><th>we</th><th>they</th></tr>
+      <tr><td><b>Adjective</b> (+ noun)</td><td>my</td><td>your</td><td>his</td><td>her</td><td>its</td><td>our</td><td>their</td></tr>
+      <tr><td><b>Pronoun</b> (no noun)</td><td>mine</td><td>yours</td><td>his</td><td>hers</td><td>–</td><td>ours</td><td>theirs</td></tr>
+    </table>
+    <b>This is my bag.</b> (adjective + noun) → <b>This bag is mine.</b> (pronoun)
+  </div>
+  <p>Choose the correct word.</p>
+  <div class="q"><span class="n">1.</span>I'm Tom and this is <select data-answer="my" data-opts="my,mine,his,our"></select> dog.</div>
+  <div class="q"><span class="n">2.</span>Maria loves <select data-answer="her" data-opts="her,hers,his,their"></select> new phone.</div>
+  <div class="q"><span class="n">3.</span>We live in London. <select data-answer="our" data-opts="our,ours,their,your"></select> house is big.</div>
+  <div class="q"><span class="n">4.</span>That pencil case isn't yours. It's <select data-answer="mine" data-opts="my,mine,her,hers"></select>.</div>
+  <div class="q"><span class="n">5.</span>The cat is hungry. <select data-answer="its" data-opts="it's,its,his,her"></select> bowl is empty.</div>
+  <div class="q"><span class="n">6.</span>Tom and Jack, is this <select data-answer="your" data-opts="your,yours,their,our"></select> ball?</div>
+  <div class="q"><span class="n">7.</span>This bike isn't mine. It's Sara's. It's <select data-answer="hers" data-opts="her,hers,his,theirs"></select>.</div>
+  <div class="q"><span class="n">8.</span>They have a new teacher. <select data-answer="their" data-opts="their,theirs,they,her"></select> teacher is nice.</div>
+  <div class="q"><span class="n">9.</span>Those seats aren't free. They're <select data-answer="ours" data-opts="our,ours,your,theirs"></select>.</div>
+  <div class="q"><span class="n">10.</span>"Is that Ben's jacket?" "Yes, it's <select data-answer="his" data-opts="him,his,her,hers"></select>."</div>
+</section>
+
+<!-- 5. ADVERBS OF FREQUENCY -->
+<section data-sec="adv">
+  <h2>🔁 5. Adverbs of frequency <span class="sec-score"></span></h2>
+  <div class="tip">
+    <table>
+      <tr><th>100%</th><th>90%</th><th>60%</th><th>30%</th><th>5%</th><th>0%</th></tr>
+      <tr><td>always</td><td>usually</td><td>often</td><td>sometimes</td><td>hardly ever</td><td>never</td></tr>
+    </table>
+    Position: <b>before</b> the main verb (I <b>always</b> brush my teeth) but <b>after</b> the verb <i>to be</i> (She is <b>never</b> late).
+  </div>
+
+  <p><b>A.</b> Choose the adverb that matches the percentage.</p>
+  <div class="q"><span class="n">1.</span>Tom plays football 100% of the days. He <select data-answer="always" data-opts="always,usually,sometimes,never"></select> plays football.</div>
+  <div class="q"><span class="n">2.</span>I eat fish 0% of the days. I <select data-answer="never" data-opts="always,often,hardly ever,never"></select> eat fish.</div>
+  <div class="q"><span class="n">3.</span>We have homework 90% of the days. We <select data-answer="usually" data-opts="always,usually,sometimes,never"></select> have homework.</div>
+  <div class="q"><span class="n">4.</span>She goes to the cinema 30% of the weekends. She <select data-answer="sometimes" data-opts="always,often,sometimes,never"></select> goes to the cinema.</div>
+  <div class="q"><span class="n">5.</span>They are late 5% of the days. They <select data-answer="hardly ever" data-opts="usually,often,hardly ever,always"></select> arrive late.</div>
+
+  <p><b>B.</b> Choose the correct sentence.</p>
+  <div class="q"><span class="n">6.</span>
+    <select data-answer="b" data-opts="--|a) I brush always my teeth.|b) I always brush my teeth.|c) Always I brush my teeth." data-vals="|a|b|c"></select></div>
+  <div class="q"><span class="n">7.</span>
+    <select data-answer="a" data-opts="--|a) She is never late for school.|b) She never is late for school.|c) Never she is late for school." data-vals="|a|b|c"></select></div>
+  <div class="q"><span class="n">8.</span>
+    <select data-answer="c" data-opts="--|a) We go sometimes to the park.|b) Sometimes we to go the park.|c) We sometimes go to the park." data-vals="|a|b|c"></select></div>
+  <div class="q"><span class="n">9.</span>
+    <select data-answer="b" data-opts="--|a) My dad often is tired.|b) My dad is often tired.|c) My dad tired is often." data-vals="|a|b|c"></select></div>
+
+  <p><b>C.</b> Write a true sentence about you. Use an adverb of frequency. <i>(Your teacher checks this one.)</i></p>
+  <div class="q"><input type="text" style="width:100%" placeholder="e.g. I usually have lunch at 2 o'clock."></div>
+</section>
+
+<div class="bar">
+  <button onclick="checkAll()">Check answers</button>
+  <button class="sec" onclick="resetAll()">Try again</button>
+  <span id="total"></span><div id="prog"><i></i></div>
+  <p id="msg"></p>
+</div>
+
+<script>
+// Build <select> options from data-opts (and optional data-vals)
+document.querySelectorAll('select[data-opts]').forEach(function(s){
+  var opts=s.dataset.opts.split('|').length>1?s.dataset.opts.split('|'):s.dataset.opts.split(',');
+  var vals=s.dataset.vals?s.dataset.vals.split('|'):null;
+  var blank=document.createElement('option');blank.value='';blank.textContent='--';s.appendChild(blank);
+  opts.forEach(function(o,i){
+    if(o==='--')return;
+    var op=document.createElement('option');
+    op.value=vals?vals[i]:o;op.textContent=o;s.appendChild(op);
+  });
+});
+
+// Explanations shown next to wrong answers. Same order as the exercises in each section.
+var WHY={
+ time:[
+  "15 minutes = <b>quarter past</b> + hour.",
+  "30 minutes = <b>half past</b> + hour.",
+  "45 minutes = <b>quarter to</b> + the NEXT hour (9:45 → quarter to ten).",
+  "1–30 minutes: <b>past</b> + hour. 10 minutes = ten past six.",
+  "31–59 minutes: <b>to</b> + the NEXT hour. 4:50 = ten to five.",
+  "Exact hour = number + <b>o'clock</b>.",
+  "<b>Half past</b> two = 2:30.",
+  "<b>Quarter to</b> six = 5:45 (15 minutes before six).",
+  "<b>Past</b> = after the hour: twenty past eleven = 11:20.",
+  "<b>To</b> = before the next hour: five to nine = 8:55."],
+ ps:[
+  "He/she/it + verb<b>+s</b>: my mum <b>works</b>.",
+  "Verbs ending in <b>-ch, -sh, -s, -x</b> add <b>-es</b>: watch → watch<b>es</b>.",
+  "<b>go → goes</b> (add -es).",
+  "'The bus' = it → leave<b>s</b>.",
+  "We → <b>don't</b> + base verb (don't play).",
+  "My cat = it → <b>doesn't</b> + base verb (doesn't eat, NOT eats).",
+  "Consonant + y → <b>-ies</b>: study → stud<b>ies</b>.",
+  "She → <b>Does</b>. Questions with he/she/it use Does.",
+  "You → <b>Do</b>.",
+  "Your dad = he → <b>Does</b>.",
+  "They → <b>don't</b> (doesn't is only for he/she/it).",
+  "Our teacher = she/he → <b>doesn't</b>."],
+ prep:[
+  "Use <b>at</b> with clock times: at 7 o'clock.",
+  "Use <b>on</b> with days: on Tuesday.",
+  "Use <b>in</b> with months: in March.",
+  "Use <b>in</b> with parts of the day: in the evening.",
+  "Use <b>on</b> with days (also plural): on Saturdays.",
+  "Special case: <b>at</b> night.",
+  "Use <b>in</b> with seasons: in summer.",
+  "Use <b>at</b> with clock times: at 9:30.",
+  "Use <b>on</b> with dates: on 25th December.",
+  "Use <b>in</b> with the morning / afternoon / evening."],
+ poss:[
+  "Before a noun we use an adjective. I → <b>my</b> dog.",
+  "Maria = she → <b>her</b> + noun.",
+  "We → <b>our</b> + noun (house).",
+  "No noun after the gap → pronoun: <b>mine</b> (= my pencil case).",
+  "Animals and things → <b>its</b> (no apostrophe!). It's = it is.",
+  "You (plural) → <b>your</b> + noun (ball).",
+  "No noun after the gap → pronoun: Sara → <b>hers</b>.",
+  "They → <b>their</b> + noun (teacher).",
+  "No noun after the gap → pronoun: we → <b>ours</b>.",
+  "No noun after the gap: Ben → <b>his</b> (his is the same as adjective and pronoun)."],
+ adv:[
+  "100% = <b>always</b>.",
+  "0% = <b>never</b>.",
+  "90% = <b>usually</b>.",
+  "30% = <b>sometimes</b>.",
+  "5% = <b>hardly ever</b> (almost never).",
+  "The adverb goes <b>before</b> the main verb: I <b>always brush</b>.",
+  "With the verb <i>to be</i>, the adverb goes <b>after</b> it: is <b>never</b>.",
+  "The adverb goes before the main verb: we <b>sometimes go</b>.",
+  "With <i>to be</i>, the adverb goes after it: is <b>often</b> tired."]
+};
+document.querySelectorAll('section[data-sec]').forEach(function(sec){
+  var list=WHY[sec.dataset.sec]||[];
+  sec.querySelectorAll('[data-answer]').forEach(function(el,i){el.dataset.why=list[i]||'';});
+});
+
+function norm(s){
+  return s.toLowerCase().replace(/[’‘']/g,'').replace(/[-.,;:!?]/g,' ').replace(/\s+/g,' ').trim();
+}
+function shownAnswer(el){
+  var first=el.dataset.answer.split('|')[0];
+  if(el.tagName==='SELECT'){
+    var o=Array.prototype.find.call(el.options,function(x){return x.value===first});
+    return o?o.textContent:first;
+  }
+  return first;
+}
+function checkSection(sec){
+  var items=sec.querySelectorAll('[data-answer]'),ok=0;
+  items.forEach(function(el){
+    var valid=el.dataset.answer.split('|').map(norm);
+    var good=valid.indexOf(norm(el.value))>-1;
+    el.classList.remove('ok','ko');
+    el.classList.add(good?'ok':'ko');
+    if(good){ok++}else{
+      var fb=document.createElement('div');fb.className='fb';
+      fb.innerHTML='✗ <b>'+shownAnswer(el)+'</b>'+(el.dataset.why?' — '+el.dataset.why:'');
+      el.parentNode.appendChild(fb);
+    }
+  });
+  sec.querySelector('.sec-score').textContent=ok+' / '+items.length;
+  return [ok,items.length];
+}
+function checkAll(){
+  document.querySelectorAll('.fb').forEach(function(f){f.remove()});
+  var ok=0,tot=0;
+  document.querySelectorAll('section[data-sec]').forEach(function(sec){
+    var r=checkSection(sec);ok+=r[0];tot+=r[1];
+  });
+  document.getElementById('total').textContent='Total: '+ok+' / '+tot;
+  var p=ok/tot,m=document.getElementById('msg');
+  document.querySelector('#prog i').style.width=Math.round(p*100)+'%';if(p===1)confetti();
+  m.textContent=p===1?'Perfect! Excellent work! 🌟':p>=.8?'Very good! Check the red answers. 👏':p>=.5?'Good try! Read the tips and try again. 💪':'Keep practising! Read the tips and try again. 📚';
+  var nm=document.getElementById('name').value.trim();
+  if(nm)m.textContent=nm+': '+m.textContent;
+}
+function confetti(){var e=["🎉","⭐","🌟","✨","🎊"];for(var i=0;i<40;i++){var s=document.createElement("span");s.className="confetti";s.textContent=e[i%e.length];s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),3600);}}
+function resetAll(){document.querySelector("#prog i").style.width="0";
+  document.querySelectorAll('[data-answer]').forEach(function(el){
+    el.value='';el.classList.remove('ok','ko');
+  });
+  document.querySelectorAll('.fb').forEach(function(f){f.remove()});
+  document.querySelectorAll('.sec-score').forEach(function(s){s.textContent=''});
+  document.getElementById('total').textContent='';
+  document.getElementById('msg').textContent='';
+}
+</script>
+</body>
+</html>
